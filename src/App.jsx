@@ -89,47 +89,48 @@ function Diamond() {
 function ProcessBadge({ type, label }) {
   return (
     <span style={{
-      background: PROCESS_COLORS[type], color: "#fff", fontSize: 10.5, fontWeight: 500,
-      padding: "1px 8px", borderRadius: 3, fontFamily: F.sans, letterSpacing: "0.04em",
+      background: PROCESS_COLORS[type], color: "#fff", fontSize: "clamp(12px,3.3vw,13px)", fontWeight: 500,
+      padding: "2px 10px", borderRadius: 4, fontFamily: F.sans, letterSpacing: "0.04em",
       whiteSpace: "nowrap",
     }}>{label}</span>
   );
 }
 
-function PriceCol({ bean }) {
-  const Row = ({ label, value }) => (
-    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "flex-end", gap: 8 }}>
-      <span style={{ fontSize: 10.5, color: "#8a7f66", fontFamily: F.mono, letterSpacing: "0.02em" }}>{label}</span>
-      <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 20, color: C.red, lineHeight: 1.2, minWidth: 52, textAlign: "right" }}>${value}</span>
-    </div>
-  );
+// 價格色塊：半磅＝磚紅、耳掛＝森林綠，用底色清楚區分兩種規格
+function PriceBlock({ bg, label, value }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 3, minWidth: 150 }}>
-      <Row label="半磅 227g" value={bean.halfLb} />
-      <Row label="耳掛 8入" value={bean.hangTag} />
+    <div style={{
+      flex: "1 1 0", minWidth: 130, background: bg, borderRadius: 10,
+      padding: "10px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
+      boxShadow: "0 2px 6px rgba(0,0,0,0.12)",
+    }}>
+      <span style={{ fontFamily: F.sans, fontSize: "clamp(12px,3.3vw,13px)", fontWeight: 500, color: "rgba(255,255,255,0.92)", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>{label}</span>
+      <span style={{ fontFamily: F.display, fontWeight: 700, fontSize: "clamp(26px,7.5vw,32px)", color: "#fff", lineHeight: 1.05 }}>${value}</span>
     </div>
   );
 }
 
 function BeanRow({ bean }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "34px 1fr", gap: 6, padding: "16px 0", borderBottom: `1px solid ${C.line}` }}>
-      <div style={{ fontFamily: F.display, fontSize: 17, fontWeight: 600, color: C.gold, lineHeight: 1.3 }}>{bean.no}</div>
-      <div>
-        {/* 品名 + 價格 */}
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "4px 16px" }}>
-          <div style={{ fontFamily: F.sans, fontSize: 17, fontWeight: 700, color: C.ink, lineHeight: 1.35, flex: "1 1 260px" }}>{bean.name}</div>
-          <PriceCol bean={bean} />
-        </div>
-        {/* 產地 + 處理法 */}
-        <div style={{ display: "flex", alignItems: "center", gap: 9, marginTop: 7, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 11, color: C.green, fontFamily: F.mono, letterSpacing: "0.06em" }}>{bean.origin}</span>
-          <ProcessBadge type={bean.processType} label={bean.process} />
-        </div>
-        {/* 風味 */}
-        <div style={{ fontFamily: F.serif, fontSize: 13.5, color: "#5c5a4c", marginTop: 6, lineHeight: 1.6 }}>
-          {bean.flavors.join("　·　")}
-        </div>
+    <div style={{ padding: "20px 0", borderBottom: `1px solid ${C.line}` }}>
+      {/* 編號 + 品名（加大） */}
+      <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+        <span style={{ fontFamily: F.display, fontSize: "clamp(19px,5.2vw,23px)", fontWeight: 600, color: C.gold, flexShrink: 0 }}>{bean.no}</span>
+        <span style={{ fontFamily: F.sans, fontSize: "clamp(18px,5vw,23px)", fontWeight: 700, color: C.ink, lineHeight: 1.35 }}>{bean.name}</span>
+      </div>
+      {/* 產地 + 處理法 */}
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 9, flexWrap: "wrap" }}>
+        <span style={{ fontSize: "clamp(12px,3.3vw,13px)", color: C.green, fontFamily: F.mono, letterSpacing: "0.05em" }}>{bean.origin}</span>
+        <ProcessBadge type={bean.processType} label={bean.process} />
+      </div>
+      {/* 風味 */}
+      <div style={{ fontFamily: F.serif, fontSize: "clamp(14px,3.9vw,15.5px)", color: "#565446", marginTop: 9, lineHeight: 1.7 }}>
+        {bean.flavors.join("　·　")}
+      </div>
+      {/* 價格色塊 */}
+      <div style={{ display: "flex", gap: 10, marginTop: 14, maxWidth: 460 }}>
+        <PriceBlock bg={C.red} label="半磅熟豆 227g" value={bean.halfLb} />
+        <PriceBlock bg={C.green} label="耳掛包 8入" value={bean.hangTag} />
       </div>
     </div>
   );
@@ -140,8 +141,8 @@ function SectionHeader({ section, meta }) {
     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 2 }}>
       <span style={{ fontSize: 22, lineHeight: 1 }}>{meta.flag}</span>
       <div style={{ flexShrink: 0 }}>
-        <div style={{ fontFamily: F.sans, fontSize: 19, fontWeight: 900, color: C.green, letterSpacing: "0.02em" }}>{section}</div>
-        <div style={{ fontFamily: F.mono, fontSize: 10, color: C.greenSoft, letterSpacing: "0.16em", textTransform: "uppercase", marginTop: 2 }}>{meta.sub}</div>
+        <div style={{ fontFamily: F.sans, fontSize: "clamp(20px,5.4vw,24px)", fontWeight: 900, color: C.green, letterSpacing: "0.02em" }}>{section}</div>
+        <div style={{ fontFamily: F.mono, fontSize: "clamp(10px,2.6vw,11px)", color: C.greenSoft, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>{meta.sub}</div>
       </div>
       <div style={{ flex: 1, height: 2, background: C.green, opacity: 0.35, borderRadius: 2, marginTop: 4 }} />
     </div>
@@ -192,18 +193,19 @@ export default function App() {
           }}>
             2026 <span style={{ color: C.red }}>V2</span> Coffee Menu
           </h1>
-          <div style={{ fontFamily: F.serif, fontSize: 13, color: "#8a7f66", letterSpacing: "0.18em" }}>
+          <div style={{ fontFamily: F.serif, fontSize: "clamp(12px,3.4vw,14px)", color: "#8a7f66", letterSpacing: "0.14em" }}>
             精選單品咖啡豆 · Single Origin Selection
           </div>
-          {/* 規格價目說明 */}
+          {/* 規格色彩圖例：紅＝半磅、綠＝耳掛 */}
           <div style={{
-            display: "inline-flex", gap: 18, marginTop: 16, padding: "7px 20px",
-            border: `1.5px solid ${C.red}`, borderRadius: 4, background: "rgba(192,68,46,0.05)",
-            fontFamily: F.sans, fontSize: 13, fontWeight: 700, color: C.red, flexWrap: "wrap", justifyContent: "center",
+            display: "inline-flex", gap: 16, marginTop: 16, flexWrap: "wrap", justifyContent: "center",
           }}>
-            <span>半磅熟豆 227g</span>
-            <span style={{ color: C.line }}>/</span>
-            <span>耳掛包 8 包入</span>
+            {[{ bg: C.red, t: "半磅熟豆 227g" }, { bg: C.green, t: "耳掛包 8 包入" }].map(k => (
+              <span key={k.t} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span style={{ width: 16, height: 16, borderRadius: 5, background: k.bg, flexShrink: 0 }} />
+                <span style={{ fontFamily: F.sans, fontSize: "clamp(13px,3.6vw,15px)", fontWeight: 700, color: C.ink }}>{k.t}</span>
+              </span>
+            ))}
           </div>
           <Diamond />
         </header>
@@ -227,9 +229,9 @@ export default function App() {
           <div style={{
             marginTop: 40, padding: "18px 22px", background: "rgba(58,90,64,0.06)",
             borderLeft: `4px solid ${C.green}`, borderRadius: "0 6px 6px 0",
-            fontFamily: F.serif, fontSize: 13.5, color: "#5c5a4c", lineHeight: 1.9,
+            fontFamily: F.serif, fontSize: "clamp(14px,3.8vw,15px)", color: "#5c5a4c", lineHeight: 1.9,
           }}>
-            <div style={{ fontFamily: F.sans, fontWeight: 700, color: C.green, marginBottom: 3 }}>訂購方式</div>
+            <div style={{ fontFamily: F.sans, fontWeight: 700, fontSize: "clamp(15px,4vw,16px)", color: C.green, marginBottom: 3 }}>訂購方式</div>
             如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。
           </div>
         </main>
