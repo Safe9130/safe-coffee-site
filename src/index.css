@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #2E4636;
+  font-family: 'Noto Serif TC', serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 響應式：手機縮小外框留白與卡片內距 */
+.sc-page { padding: 40px 24px; }
+.sc-card { padding: 44px 52px 40px; }
+
+@media (max-width: 640px) {
+  .sc-page { padding: 14px 10px; }
+  .sc-card { padding: 28px 20px 26px; }
+}

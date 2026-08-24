@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.DS_Store
+
+# 產生的單檔預覽（可用 preview.html + logo.js 重產，不需版控）
+preview/preview-standalone.html

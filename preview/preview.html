@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SAFE Coffee — 2026 V2 Menu（預覽）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#2E4636;font-family:'Noto Serif TC',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  .sc-page{padding:40px 24px;}
+  .sc-card{padding:44px 52px 40px;}
+  @media(max-width:640px){.sc-page{padding:14px 10px;}.sc-card{padding:28px 20px 26px;}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="./logo.js"></script>
+<script>
+// ── 設計 token（與 src/App.jsx 一致）──
+const C={paper:"#F4EDDF",paperDim:"#EBE1CD",ink:"#2B2A22",green:"#3A5A40",greenDk:"#2E4636",greenSoft:"#7C9A80",red:"#C0442E",gold:"#B8922A",line:"rgba(58,90,64,0.28)"};
+const F={display:"'Fredoka','Noto Sans TC',sans-serif",sans:"'Noto Sans TC',sans-serif",serif:"'Noto Serif TC',serif",mono:"'DM Mono',monospace"};
+
+const PROCESS_COLORS={natural:"#c45c3a",anaerobic:"#7B4EA6",washed:"#3A5A40",yeast:"#B8922A"};
+const SECTIONS=["藝妓 & 精品系列","日曬 & 特殊處理","水洗系列","肯亞 & 巴西"];
+const SECTION_META={
+  "藝妓 & 精品系列":{flag:"🇪🇹",sub:"Ethiopia · Geisha & Premium"},
+  "日曬 & 特殊處理":{flag:"🇪🇹",sub:"Ethiopia · Natural & Special Process"},
+  "水洗系列":{flag:"🇪🇹",sub:"Ethiopia · Washed Process"},
+  "肯亞 & 巴西":{flag:"🇰🇪🇧🇷",sub:"Kenya & Brazil"},
+};
+const BEANS=[
+  {no:"01",section:"藝妓 & 精品系列",origin:"Ethiopia · Guji",process:"日曬",processType:"natural",name:"衣索比亞 谷吉 蔻薩村 格蕾娜 藝妓 G1",flavors:["葡萄","檸檬","百香果","蜜柑","香瓜","熱帶水果"],halfLb:560,hangTag:390},
+  {no:"02",section:"藝妓 & 精品系列",origin:"Ethiopia",process:"日曬",processType:"natural",name:"瑪莉藝妓 甜美日曬 海運微批次 G1",flavors:["佛手柑","蜜香","楓糖","芒果","鳳梨","水果軟糖"],halfLb:540,hangTag:380},
+  {no:"03",section:"藝妓 & 精品系列",origin:"Ethiopia · Bench Maji",process:"日曬",processType:"natural",name:"班吉麻吉 歌姬藝伎 晚收甜酒 G1",flavors:["深色莓果","成熟的梨","桃子","甜杏仁","香氣飽滿"],halfLb:540,hangTag:380},
+  {no:"04",section:"藝妓 & 精品系列",origin:"Ethiopia · Bench Maji",process:"水洗",processType:"washed",name:"班吉馬奇 果里藝伎 夏娃 G1",flavors:["茉莉花香","香水檸檬","藍莓","尾韻清甜"],halfLb:480,hangTag:360},
+  {no:"05",section:"日曬 & 特殊處理",origin:"Ethiopia · Guji",process:"厭氧日曬",processType:"anaerobic",name:"谷吉 烏拉嘎鎮 金煌蜜露 168小時厭氧日曬 G1",flavors:["芒果香氣","龍眼","芒果汁","口感多汁甜膩"],halfLb:480,hangTag:360},
+  {no:"06",section:"日曬 & 特殊處理",origin:"Ethiopia · Guji",process:"日曬",processType:"natural",name:"谷吉 布穀阿貝兒 花蝶谷 G1",flavors:["草莓","藍莓","水蜜桃","荔枝","花香"],halfLb:480,hangTag:360},
+  {no:"07",section:"日曬 & 特殊處理",origin:"Ethiopia · Guji",process:"酵母日曬",processType:"yeast",name:"谷吉 克恰 圖瑞波娃",flavors:["可爾必思","櫻桃","莓果"],halfLb:470,hangTag:360},
+  {no:"08",section:"水洗系列",origin:"Ethiopia · Yirgacheffe",process:"水洗",processType:"washed",name:"耶加雪菲 潔蒂普洽洽蕾 G1",flavors:["橙花乾香","砂糖橘","酸甜平衡"],halfLb:440,hangTag:350},
+  {no:"09",section:"水洗系列",origin:"Ethiopia · Guji Hambela",process:"水洗",processType:"washed",name:"谷吉 罕貝拉",flavors:["佛手柑","糖漬橙片","格雷伯爵茶"],halfLb:420,hangTag:330},
+  {no:"10",section:"肯亞 & 巴西",origin:"Kenya · Kirinyaga",process:"水洗",processType:"washed",name:"祈安布 凱瑞嘉",flavors:["蜜柚","青蘋果","洋甘菊"],halfLb:440,hangTag:350},
+  {no:"11",section:"肯亞 & 巴西",origin:"Brazil · Minas Gerais",process:"日曬",processType:"natural",name:"巴烏莊園 維多莉亞農場 聖塔羅莎",flavors:["核果","堅果","榛果","奶油"],halfLb:390,hangTag:290},
+];
+
+const LOGO=window.SC_LOGO||"";
+const logoFilter="sepia(40%) saturate(80%) hue-rotate(60deg) brightness(0.5)";
+const DECO_SVG="<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'><g fill='none' stroke='#43604a' stroke-width='1.3'><circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
+const DECO_BG="url(\"data:image/svg+xml,"+encodeURIComponent(DECO_SVG)+"\")";
+
+const el=(tag,style,html)=>{const e=document.createElement(tag);if(style)Object.assign(e.style,style);if(html!=null)e.innerHTML=html;return e;};
+
+function corner(pos){
+  const rot={tl:0,tr:90,br:180,bl:270}[pos];
+  const place={tl:{top:"8px",left:"8px"},tr:{top:"8px",right:"8px"},br:{bottom:"8px",right:"8px"},bl:{bottom:"8px",left:"8px"}}[pos];
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("width","34");s.setAttribute("height","34");s.setAttribute("viewBox","0 0 34 34");
+  s.innerHTML="<path d='M3 3 V22 M3 3 H22' fill='none' stroke='"+C.green+"' stroke-width='2'/><path d='M9 9 V17 M9 9 H17' fill='none' stroke='"+C.green+"' stroke-width='1.4'/><circle cx='9' cy='9' r='1.6' fill='"+C.gold+"'/>";
+  Object.assign(s.style,{position:"absolute",transform:"rotate("+rot+"deg)",opacity:"0.9"},place);
+  return s;
+}
+
+function priceRow(label,value){
+  const r=el("div",{display:"flex",alignItems:"baseline",justifyContent:"flex-end",gap:"8px"});
+  r.appendChild(el("span",{fontSize:"10.5px",color:"#8a7f66",fontFamily:F.mono,letterSpacing:"0.02em"},label));
+  r.appendChild(el("span",{fontFamily:F.display,fontWeight:"600",fontSize:"20px",color:C.red,lineHeight:"1.2",minWidth:"52px",textAlign:"right"},"$"+value));
+  return r;
+}
+
+function beanRow(b){
+  const row=el("div",{display:"grid",gridTemplateColumns:"34px 1fr",gap:"6px",padding:"16px 0",borderBottom:"1px solid "+C.line});
+  row.appendChild(el("div",{fontFamily:F.display,fontSize:"17px",fontWeight:"600",color:C.gold,lineHeight:"1.3"},b.no));
+  const content=el("div");
+  const top=el("div",{display:"flex",flexWrap:"wrap",justifyContent:"space-between",alignItems:"baseline",gap:"4px 16px"});
+  top.appendChild(el("div",{fontFamily:F.sans,fontSize:"17px",fontWeight:"700",color:C.ink,lineHeight:"1.35",flex:"1 1 260px"},b.name));
+  const price=el("div",{display:"flex",flexDirection:"column",gap:"3px",minWidth:"150px"});
+  price.appendChild(priceRow("半磅 227g",b.halfLb));
+  price.appendChild(priceRow("耳掛 8入",b.hangTag));
+  top.appendChild(price);
+  content.appendChild(top);
+  const meta=el("div",{display:"flex",alignItems:"center",gap:"9px",marginTop:"7px",flexWrap:"wrap"});
+  meta.appendChild(el("span",{fontSize:"11px",color:C.green,fontFamily:F.mono,letterSpacing:"0.06em"},b.origin));
+  meta.appendChild(el("span",{background:PROCESS_COLORS[b.processType],color:"#fff",fontSize:"10.5px",fontWeight:"500",padding:"1px 8px",borderRadius:"3px",fontFamily:F.sans,letterSpacing:"0.04em",whiteSpace:"nowrap"},b.process));
+  content.appendChild(meta);
+  content.appendChild(el("div",{fontFamily:F.serif,fontSize:"13.5px",color:"#5c5a4c",marginTop:"6px",lineHeight:"1.6"},b.flavors.join("　·　")));
+  row.appendChild(content);
+  return row;
+}
+
+function build(){
+  const page=el("div",{minHeight:"100vh",background:DECO_BG+", "+C.greenDk,backgroundSize:"92px 92px, auto",display:"flex",justifyContent:"center"});
+  page.className="sc-page";
+  const card=el("div",{position:"relative",width:"100%",maxWidth:"900px",background:C.paper,border:"2px solid "+C.green,boxShadow:"0 0 0 5px "+C.paper+", 0 0 0 7px "+C.green+", 0 30px 70px -24px rgba(0,0,0,0.55)",borderRadius:"2px"});
+  card.className="sc-card";
+  ["tl","tr","br","bl"].forEach(p=>card.appendChild(corner(p)));
+
+  // Hero
+  const hero=el("header",{textAlign:"center",paddingBottom:"8px"});
+  const logo=el("img",{height:"clamp(70px,14vw,104px)",width:"auto",objectFit:"contain",filter:logoFilter});logo.src=LOGO;logo.alt="SAFE Coffee";
+  hero.appendChild(logo);
+  hero.appendChild(el("h1",{fontFamily:F.display,fontWeight:"700",color:C.green,margin:"10px 0 4px",fontSize:"clamp(30px,7vw,52px)",lineHeight:"1.08",letterSpacing:"0.01em",textShadow:"2px 2px 0 rgba(184,146,42,0.22)"},"2026 <span style='color:"+C.red+"'>V2</span> Coffee Menu"));
+  hero.appendChild(el("div",{fontFamily:F.serif,fontSize:"13px",color:"#8a7f66",letterSpacing:"0.18em"},"精選單品咖啡豆 · Single Origin Selection"));
+  const legend=el("div",{display:"inline-flex",gap:"18px",marginTop:"16px",padding:"7px 20px",border:"1.5px solid "+C.red,borderRadius:"4px",background:"rgba(192,68,46,0.05)",fontFamily:F.sans,fontSize:"13px",fontWeight:"700",color:C.red,flexWrap:"wrap",justifyContent:"center"},"<span>半磅熟豆 227g</span><span style='color:"+C.line+"'>/</span><span>耳掛包 8 包入</span>");
+  hero.appendChild(legend);
+  const dia=el("div",{display:"flex",alignItems:"center",justifyContent:"center",gap:"12px",margin:"18px 0 4px"});
+  dia.appendChild(el("div",{width:"46px",height:"1px",background:C.line}));
+  dia.appendChild(el("div",{width:"7px",height:"7px",transform:"rotate(45deg)",background:C.gold}));
+  dia.appendChild(el("div",{width:"46px",height:"1px",background:C.line}));
+  hero.appendChild(dia);
+  card.appendChild(hero);
+
+  // Sections
+  const main=el("main");
+  SECTIONS.forEach(section=>{
+    const meta=SECTION_META[section];
+    const sec=el("section",{marginTop:"34px"});
+    const head=el("div",{display:"flex",alignItems:"center",gap:"12px",marginBottom:"2px"});
+    head.appendChild(el("span",{fontSize:"22px",lineHeight:"1"},meta.flag));
+    const t=el("div",{flexShrink:"0"});
+    t.appendChild(el("div",{fontFamily:F.sans,fontSize:"19px",fontWeight:"900",color:C.green,letterSpacing:"0.02em"},section));
+    t.appendChild(el("div",{fontFamily:F.mono,fontSize:"10px",color:C.greenSoft,letterSpacing:"0.16em",textTransform:"uppercase",marginTop:"2px"},meta.sub));
+    head.appendChild(t);
+    head.appendChild(el("div",{flex:"1",height:"2px",background:C.green,opacity:"0.35",borderRadius:"2px",marginTop:"4px"}));
+    sec.appendChild(head);
+    const list=el("div",{marginTop:"6px"});
+    BEANS.filter(b=>b.section===section).forEach(b=>list.appendChild(beanRow(b)));
+    sec.appendChild(list);
+    main.appendChild(sec);
+  });
+  const note=el("div",{marginTop:"40px",padding:"18px 22px",background:"rgba(58,90,64,0.06)",borderLeft:"4px solid "+C.green,borderRadius:"0 6px 6px 0",fontFamily:F.serif,fontSize:"13.5px",color:"#5c5a4c",lineHeight:"1.9"},"<div style='font-family:"+F.sans+";font-weight:700;color:"+C.green+";margin-bottom:3px'>訂購方式</div>如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。");
+  main.appendChild(note);
+  card.appendChild(main);
+
+  // Footer
+  const foot=el("footer",{textAlign:"center",marginTop:"36px",paddingTop:"22px",borderTop:"1px solid "+C.line});
+  const flogo=el("img",{height:"44px",opacity:"0.45",filter:logoFilter});flogo.src=LOGO;flogo.alt="SAFE Coffee";
+  foot.appendChild(flogo);
+  foot.appendChild(el("div",{fontFamily:F.mono,fontSize:"10px",color:"#a99",marginTop:"8px",letterSpacing:"0.18em"},"© 2026 SAFE COFFEE · ALL RIGHTS RESERVED"));
+  card.appendChild(foot);
+
+  page.appendChild(card);
+  document.getElementById("root").appendChild(page);
+}
+build();
+</script>
+</body>
+</html>
