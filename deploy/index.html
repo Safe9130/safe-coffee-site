@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{background:#2E4636;font-family:'Noto Serif TC',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{background:#211C1A;font-family:'Noto Serif TC',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
   .sc-page{padding:40px 24px;}
   .sc-card{padding:44px 52px 40px;}
   @media(max-width:640px){.sc-page{padding:14px 10px;}.sc-card{padding:28px 20px 26px;}}
@@ -19,10 +19,10 @@
 <div id="root"></div>
 <script>
 // ── 設計 token（與 src/App.jsx 一致）──
-const C={paper:"#F4EDDF",paperDim:"#EBE1CD",ink:"#2B2A22",green:"#3A5A40",greenDk:"#2E4636",greenSoft:"#7C9A80",red:"#C0442E",gold:"#B8922A",line:"rgba(58,90,64,0.28)"};
+const C={paper:"#F5F0E8",paperDim:"#E7DED2",ink:"#29231F",primary:"#4B3832",primaryDk:"#211C1A",soft:"#8A7C76",halfLb:"#754B57",halfLbSoft:"#EFE5E7",hangTag:"#586A73",hangTagSoft:"#E5EAEC",accent:"#927A5B",line:"rgba(75,56,50,0.20)"};
 const F={display:"'Fredoka','Noto Sans TC',sans-serif",sans:"'Noto Sans TC',sans-serif",serif:"'Noto Serif TC',serif",mono:"'DM Mono',monospace"};
 
-const PROCESS_COLORS={natural:"#c45c3a",anaerobic:"#7B4EA6",washed:"#3A5A40",yeast:"#B8922A"};
+const PROCESS_COLORS={natural:"#815967",anaerobic:"#655B78",washed:"#607582",yeast:"#80715F"};
 const SECTIONS=["藝妓 & 精品系列","日曬 & 特殊處理","水洗系列","肯亞 & 巴西"];
 const SECTION_META={
   "藝妓 & 精品系列":{flag:"🇪🇹",sub:"Ethiopia · Geisha & Premium"},
@@ -49,7 +49,7 @@ const BEAN_D="M0,-13 a9,13 0 1,0 0,26 a9,13 0 1,0 0,-26 Z M0,-8.5 C2.3,-3 2.3,3 
 function makeLogo(height,opacity){
   const wrap=document.createElement("div");
   wrap.style.display="flex";wrap.style.justifyContent="center";
-  wrap.innerHTML="<svg viewBox='0 0 320 230' role='img' aria-label='SAFE COFFEE' style='height:"+height+";width:auto;color:"+C.green+";opacity:"+(opacity||1)+";display:block'><g fill='currentColor'>"
+  wrap.innerHTML="<svg viewBox='0 0 320 230' role='img' aria-label='SAFE COFFEE' style='height:"+height+";width:auto;color:"+C.primary+";opacity:"+(opacity||1)+";display:block'><g fill='currentColor'>"
     +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(133,54) rotate(-24)'/>"
     +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(160,45)'/>"
     +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(187,54) rotate(24)'/>"
@@ -58,7 +58,7 @@ function makeLogo(height,opacity){
     +"</g></svg>";
   return wrap;
 }
-const DECO_SVG="<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'><g fill='none' stroke='#43604a' stroke-width='1.3'><circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
+const DECO_SVG="<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'><g fill='none' stroke='#3b302d' stroke-width='1.15'><circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
 const DECO_BG="url(\"data:image/svg+xml,"+encodeURIComponent(DECO_SVG)+"\")";
 
 const el=(tag,style,html)=>{const e=document.createElement(tag);if(style)Object.assign(e.style,style);if(html!=null)e.innerHTML=html;return e;};
@@ -68,59 +68,59 @@ function corner(pos){
   const place={tl:{top:"8px",left:"8px"},tr:{top:"8px",right:"8px"},br:{bottom:"8px",right:"8px"},bl:{bottom:"8px",left:"8px"}}[pos];
   const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
   s.setAttribute("width","34");s.setAttribute("height","34");s.setAttribute("viewBox","0 0 34 34");
-  s.innerHTML="<path d='M3 3 V22 M3 3 H22' fill='none' stroke='"+C.green+"' stroke-width='2'/><path d='M9 9 V17 M9 9 H17' fill='none' stroke='"+C.green+"' stroke-width='1.4'/><circle cx='9' cy='9' r='1.6' fill='"+C.gold+"'/>";
+  s.innerHTML="<path d='M3 3 V22 M3 3 H22' fill='none' stroke='"+C.primary+"' stroke-width='2'/><path d='M9 9 V17 M9 9 H17' fill='none' stroke='"+C.primary+"' stroke-width='1.4'/><circle cx='9' cy='9' r='1.6' fill='"+C.accent+"'/>";
   Object.assign(s.style,{position:"absolute",transform:"rotate("+rot+"deg)",opacity:"0.9"},place);
   return s;
 }
 
-function priceBlock(bg,label,value){
-  const b=el("div",{flex:"1 1 0",minWidth:"130px",background:bg,borderRadius:"10px",padding:"10px 14px",display:"flex",flexDirection:"column",alignItems:"center",gap:"3px",boxShadow:"0 2px 6px rgba(0,0,0,0.12)"});
-  b.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(12px,3.3vw,13px)",fontWeight:"500",color:"rgba(255,255,255,0.92)",letterSpacing:"0.02em",whiteSpace:"nowrap"},label));
-  b.appendChild(el("span",{fontFamily:F.display,fontWeight:"700",fontSize:"clamp(26px,7.5vw,32px)",color:"#fff",lineHeight:"1.05"},"$"+value));
+function priceBlock(surface,accent,label,value){
+  const b=el("div",{flex:"1 1 0",minWidth:"130px",background:surface,borderRadius:"8px",border:"1px solid "+accent+"35",padding:"8px 12px",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px"});
+  b.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(11px,3vw,12.5px)",fontWeight:"500",color:C.ink,opacity:"0.72",letterSpacing:"0.04em",whiteSpace:"nowrap"},label));
+  b.appendChild(el("span",{fontFamily:F.display,fontWeight:"650",fontSize:"clamp(20px,5.4vw,24px)",color:accent,lineHeight:"1.1"},"$"+value));
   return b;
 }
 
 function beanRow(b){
   const row=el("div",{padding:"20px 0",borderBottom:"1px solid "+C.line});
   const top=el("div",{display:"flex",alignItems:"baseline",gap:"10px"});
-  top.appendChild(el("span",{fontFamily:F.display,fontSize:"clamp(19px,5.2vw,23px)",fontWeight:"600",color:C.gold,flexShrink:"0"},b.no));
+  top.appendChild(el("span",{fontFamily:F.display,fontSize:"clamp(19px,5.2vw,23px)",fontWeight:"600",color:C.accent,flexShrink:"0"},b.no));
   top.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(18px,5vw,23px)",fontWeight:"700",color:C.ink,lineHeight:"1.35"},b.name));
   row.appendChild(top);
   const meta=el("div",{display:"flex",alignItems:"center",gap:"10px",marginTop:"9px",flexWrap:"wrap"});
-  meta.appendChild(el("span",{fontSize:"clamp(12px,3.3vw,13px)",color:C.green,fontFamily:F.mono,letterSpacing:"0.05em"},b.origin));
+  meta.appendChild(el("span",{fontSize:"clamp(12px,3.3vw,13px)",color:C.primary,fontFamily:F.mono,letterSpacing:"0.05em"},b.origin));
   meta.appendChild(el("span",{background:PROCESS_COLORS[b.processType],color:"#fff",fontSize:"clamp(12px,3.3vw,13px)",fontWeight:"500",padding:"2px 10px",borderRadius:"4px",fontFamily:F.sans,letterSpacing:"0.04em",whiteSpace:"nowrap"},b.process));
   row.appendChild(meta);
   row.appendChild(el("div",{fontFamily:F.serif,fontSize:"clamp(14px,3.9vw,15.5px)",color:"#565446",marginTop:"9px",lineHeight:"1.7"},b.flavors.join("　·　")));
   const prices=el("div",{display:"flex",gap:"10px",marginTop:"14px",maxWidth:"460px"});
-  prices.appendChild(priceBlock(C.red,"半磅熟豆 227g",b.halfLb));
-  prices.appendChild(priceBlock(C.green,"耳掛包 8入",b.hangTag));
+  prices.appendChild(priceBlock(C.halfLbSoft,C.halfLb,"半磅熟豆 227g",b.halfLb));
+  prices.appendChild(priceBlock(C.hangTagSoft,C.hangTag,"耳掛包 8入",b.hangTag));
   row.appendChild(prices);
   return row;
 }
 
 function build(){
-  const page=el("div",{minHeight:"100vh",background:DECO_BG+", "+C.greenDk,backgroundSize:"92px 92px, auto",display:"flex",justifyContent:"center"});
+  const page=el("div",{minHeight:"100vh",background:DECO_BG+", "+C.primaryDk,backgroundSize:"92px 92px, auto",display:"flex",justifyContent:"center"});
   page.className="sc-page";
-  const card=el("div",{position:"relative",width:"100%",maxWidth:"900px",background:C.paper,border:"2px solid "+C.green,boxShadow:"0 0 0 5px "+C.paper+", 0 0 0 7px "+C.green+", 0 30px 70px -24px rgba(0,0,0,0.55)",borderRadius:"2px"});
+  const card=el("div",{position:"relative",width:"100%",maxWidth:"900px",background:"linear-gradient(180deg, "+C.paper+" 0%, #F1EBE2 100%)",border:"2px solid "+C.primary,boxShadow:"0 0 0 5px "+C.paper+", 0 0 0 7px "+C.primary+", 0 30px 70px -24px rgba(0,0,0,0.55)",borderRadius:"2px"});
   card.className="sc-card";
   ["tl","tr","br","bl"].forEach(p=>card.appendChild(corner(p)));
 
   // Hero
   const hero=el("header",{textAlign:"center",paddingBottom:"8px"});
   hero.appendChild(makeLogo("clamp(92px,17vw,128px)",1));
-  hero.appendChild(el("h1",{fontFamily:F.display,fontWeight:"700",color:C.green,margin:"10px 0 4px",fontSize:"clamp(30px,7vw,52px)",lineHeight:"1.08",letterSpacing:"0.01em",textShadow:"2px 2px 0 rgba(184,146,42,0.22)"},"2026 <span style='color:"+C.red+"'>V2</span> Coffee Menu"));
+  hero.appendChild(el("h1",{fontFamily:F.display,fontWeight:"700",color:C.primary,margin:"10px 0 4px",fontSize:"clamp(30px,7vw,52px)",lineHeight:"1.08",letterSpacing:"0.01em",textShadow:"1px 1px 0 rgba(146,122,91,0.16)"},"2026 <span style='color:"+C.halfLb+"'>V2</span> Coffee Menu"));
   hero.appendChild(el("div",{fontFamily:F.serif,fontSize:"clamp(12px,3.4vw,14px)",color:"#8a7f66",letterSpacing:"0.14em"},"精選單品咖啡豆 · Single Origin Selection"));
   const legend=el("div",{display:"inline-flex",gap:"16px",marginTop:"16px",flexWrap:"wrap",justifyContent:"center"});
-  [[C.red,"半磅熟豆 227g"],[C.green,"耳掛包 8 包入"]].forEach(k=>{
+  [[C.halfLb,"半磅熟豆 227g"],[C.hangTag,"耳掛包 8 包入"]].forEach(k=>{
     const item=el("span",{display:"inline-flex",alignItems:"center",gap:"8px"});
-    item.appendChild(el("span",{width:"16px",height:"16px",borderRadius:"5px",background:k[0],flexShrink:"0"}));
+    item.appendChild(el("span",{width:"10px",height:"10px",borderRadius:"50%",background:k[0],flexShrink:"0"}));
     item.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(13px,3.6vw,15px)",fontWeight:"700",color:C.ink},k[1]));
     legend.appendChild(item);
   });
   hero.appendChild(legend);
   const dia=el("div",{display:"flex",alignItems:"center",justifyContent:"center",gap:"12px",margin:"18px 0 4px"});
   dia.appendChild(el("div",{width:"46px",height:"1px",background:C.line}));
-  dia.appendChild(el("div",{width:"7px",height:"7px",transform:"rotate(45deg)",background:C.gold}));
+  dia.appendChild(el("div",{width:"7px",height:"7px",transform:"rotate(45deg)",background:C.accent}));
   dia.appendChild(el("div",{width:"46px",height:"1px",background:C.line}));
   hero.appendChild(dia);
   card.appendChild(hero);
@@ -133,17 +133,17 @@ function build(){
     const head=el("div",{display:"flex",alignItems:"center",gap:"12px",marginBottom:"2px"});
     head.appendChild(el("span",{fontSize:"22px",lineHeight:"1"},meta.flag));
     const t=el("div",{flexShrink:"0"});
-    t.appendChild(el("div",{fontFamily:F.sans,fontSize:"clamp(20px,5.4vw,24px)",fontWeight:"900",color:C.green,letterSpacing:"0.02em"},section));
-    t.appendChild(el("div",{fontFamily:F.mono,fontSize:"clamp(10px,2.6vw,11px)",color:C.greenSoft,letterSpacing:"0.14em",textTransform:"uppercase",marginTop:"2px"},meta.sub));
+    t.appendChild(el("div",{fontFamily:F.sans,fontSize:"clamp(20px,5.4vw,24px)",fontWeight:"900",color:C.primary,letterSpacing:"0.02em"},section));
+    t.appendChild(el("div",{fontFamily:F.mono,fontSize:"clamp(10px,2.6vw,11px)",color:C.soft,letterSpacing:"0.14em",textTransform:"uppercase",marginTop:"2px"},meta.sub));
     head.appendChild(t);
-    head.appendChild(el("div",{flex:"1",height:"2px",background:C.green,opacity:"0.35",borderRadius:"2px",marginTop:"4px"}));
+    head.appendChild(el("div",{flex:"1",height:"2px",background:C.primary,opacity:"0.28",borderRadius:"2px",marginTop:"4px"}));
     sec.appendChild(head);
     const list=el("div",{marginTop:"6px"});
     BEANS.filter(b=>b.section===section).forEach(b=>list.appendChild(beanRow(b)));
     sec.appendChild(list);
     main.appendChild(sec);
   });
-  const note=el("div",{marginTop:"40px",padding:"18px 22px",background:"rgba(58,90,64,0.06)",borderLeft:"4px solid "+C.green,borderRadius:"0 6px 6px 0",fontFamily:F.serif,fontSize:"clamp(14px,3.8vw,15px)",color:"#5c5a4c",lineHeight:"1.9"},"<div style='font-family:"+F.sans+";font-weight:700;font-size:clamp(15px,4vw,16px);color:"+C.green+";margin-bottom:3px'>訂購方式</div>如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。");
+  const note=el("div",{marginTop:"40px",padding:"18px 22px",background:"rgba(75,56,50,0.055)",borderLeft:"4px solid "+C.primary,borderRadius:"0 6px 6px 0",fontFamily:F.serif,fontSize:"clamp(14px,3.8vw,15px)",color:"#5c5a4c",lineHeight:"1.9"},"<div style='font-family:"+F.sans+";font-weight:700;font-size:clamp(15px,4vw,16px);color:"+C.primary+";margin-bottom:3px'>訂購方式</div>如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。");
   main.appendChild(note);
   card.appendChild(main);
 

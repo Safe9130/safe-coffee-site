@@ -18,10 +18,10 @@ const BEANS = [
 const SECTIONS = ["藝妓 & 精品系列", "日曬 & 特殊處理", "水洗系列", "肯亞 & 巴西"];
 
 const PROCESS_COLORS = {
-  natural:   "#c45c3a",
-  anaerobic: "#7B4EA6",
-  washed:    "#3A5A40",
-  yeast:     "#B8922A",
+  natural:   "#815967",
+  anaerobic: "#655B78",
+  washed:    "#607582",
+  yeast:     "#80715F",
 };
 
 const SECTION_META = {
@@ -31,17 +31,20 @@ const SECTION_META = {
   "肯亞 & 巴西":    { flag: "🇰🇪🇧🇷", sub: "Kenya & Brazil" },
 };
 
-// ─── 設計 token（貼近品牌實體豆單：米白紙感 + 森林綠 + 紅價）───
+// ─── 設計 token（暖米白紙感 + 咖啡棕 + 酒紅 / 霧灰藍）───
 const C = {
-  paper:    "#F4EDDF",   // 米白紙背景
-  paperDim: "#EBE1CD",   // 紙面陰影邊
-  ink:      "#2B2A22",   // 墨黑（品名）
-  green:    "#3A5A40",   // 森林綠（主色）
-  greenDk:  "#2E4636",   // 深綠（外框背景）
-  greenSoft:"#7C9A80",   // 淺綠（副標）
-  red:      "#C0442E",   // 磚紅（價格）
-  gold:     "#B8922A",   // 金（編號、點綴）
-  line:     "rgba(58,90,64,0.28)",
+  paper:      "#F5F0E8",   // 暖米白紙背景
+  paperDim:   "#E7DED2",   // 紙面陰影邊
+  ink:        "#29231F",   // 墨黑（品名）
+  primary:    "#4B3832",   // 深咖啡棕（品牌主色）
+  primaryDk:  "#211C1A",   // 深焙棕（外框背景）
+  soft:       "#8A7C76",   // 暖灰棕（副標）
+  halfLb:     "#754B57",   // 莓果酒紅（半磅）
+  halfLbSoft: "#EFE5E7",   // 半磅價格淺底
+  hangTag:    "#586A73",   // 霧灰藍（耳掛）
+  hangTagSoft:"#E5EAEC",   // 耳掛價格淺底
+  accent:     "#927A5B",   // 古銅棕（編號、點綴）
+  line:       "rgba(75,56,50,0.20)",
 };
 const F = {
   display: "'Fredoka', 'Noto Sans TC', sans-serif", // 英文大標 / 價格數字
@@ -50,10 +53,10 @@ const F = {
   mono:    "'DM Mono', monospace",                  // 小標籤 / 英文產地
 };
 
-// 外框深綠底的藝術裝飾「扇形」紋理
+// 外框深焙棕底的藝術裝飾「扇形」紋理
 const DECO_SVG =
   "<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'>" +
-  "<g fill='none' stroke='#43604a' stroke-width='1.3'>" +
+  "<g fill='none' stroke='#3b302d' stroke-width='1.15'>" +
   "<circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/>" +
   "<circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
 const DECO_BG = `url("data:image/svg+xml,${encodeURIComponent(DECO_SVG)}")`;
@@ -68,9 +71,9 @@ function Corner({ pos }) {
   return (
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"
       style={{ position: "absolute", ...place, transform: `rotate(${rot}deg)`, opacity: 0.9 }}>
-      <path d="M3 3 V22 M3 3 H22" fill="none" stroke={C.green} strokeWidth="2" />
-      <path d="M9 9 V17 M9 9 H17" fill="none" stroke={C.green} strokeWidth="1.4" />
-      <circle cx="9" cy="9" r="1.6" fill={C.gold} />
+      <path d="M3 3 V22 M3 3 H22" fill="none" stroke={C.primary} strokeWidth="2" />
+      <path d="M9 9 V17 M9 9 H17" fill="none" stroke={C.primary} strokeWidth="1.4" />
+      <circle cx="9" cy="9" r="1.6" fill={C.accent} />
     </svg>
   );
 }
@@ -80,7 +83,7 @@ function Diamond() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, margin: "18px 0 4px" }}>
       <div style={{ width: 46, height: 1, background: C.line }} />
-      <div style={{ width: 7, height: 7, transform: "rotate(45deg)", background: C.gold }} />
+      <div style={{ width: 7, height: 7, transform: "rotate(45deg)", background: C.accent }} />
       <div style={{ width: 46, height: 1, background: C.line }} />
     </div>
   );
@@ -96,16 +99,16 @@ function ProcessBadge({ type, label }) {
   );
 }
 
-// 價格色塊：半磅＝磚紅、耳掛＝森林綠，用底色清楚區分兩種規格
-function PriceBlock({ bg, label, value }) {
+// 價格卡：降低色彩面積與數字尺寸，保留兩種規格的辨識度
+function PriceBlock({ surface, accent, label, value }) {
   return (
     <div style={{
-      flex: "1 1 0", minWidth: 130, background: bg, borderRadius: 10,
-      padding: "10px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
-      boxShadow: "0 2px 6px rgba(0,0,0,0.12)",
+      flex: "1 1 0", minWidth: 130, background: surface, borderRadius: 8,
+      border: `1px solid ${accent}35`, padding: "8px 12px", display: "flex",
+      flexDirection: "column", alignItems: "center", gap: 2,
     }}>
-      <span style={{ fontFamily: F.sans, fontSize: "clamp(12px,3.3vw,13px)", fontWeight: 500, color: "rgba(255,255,255,0.92)", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>{label}</span>
-      <span style={{ fontFamily: F.display, fontWeight: 700, fontSize: "clamp(26px,7.5vw,32px)", color: "#fff", lineHeight: 1.05 }}>${value}</span>
+      <span style={{ fontFamily: F.sans, fontSize: "clamp(11px,3vw,12.5px)", fontWeight: 500, color: C.ink, opacity: 0.72, letterSpacing: "0.04em", whiteSpace: "nowrap" }}>{label}</span>
+      <span style={{ fontFamily: F.display, fontWeight: 650, fontSize: "clamp(20px,5.4vw,24px)", color: accent, lineHeight: 1.1 }}>${value}</span>
     </div>
   );
 }
@@ -115,12 +118,12 @@ function BeanRow({ bean }) {
     <div style={{ padding: "20px 0", borderBottom: `1px solid ${C.line}` }}>
       {/* 編號 + 品名（加大） */}
       <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-        <span style={{ fontFamily: F.display, fontSize: "clamp(19px,5.2vw,23px)", fontWeight: 600, color: C.gold, flexShrink: 0 }}>{bean.no}</span>
+        <span style={{ fontFamily: F.display, fontSize: "clamp(19px,5.2vw,23px)", fontWeight: 600, color: C.accent, flexShrink: 0 }}>{bean.no}</span>
         <span style={{ fontFamily: F.sans, fontSize: "clamp(18px,5vw,23px)", fontWeight: 700, color: C.ink, lineHeight: 1.35 }}>{bean.name}</span>
       </div>
       {/* 產地 + 處理法 */}
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 9, flexWrap: "wrap" }}>
-        <span style={{ fontSize: "clamp(12px,3.3vw,13px)", color: C.green, fontFamily: F.mono, letterSpacing: "0.05em" }}>{bean.origin}</span>
+        <span style={{ fontSize: "clamp(12px,3.3vw,13px)", color: C.primary, fontFamily: F.mono, letterSpacing: "0.05em" }}>{bean.origin}</span>
         <ProcessBadge type={bean.processType} label={bean.process} />
       </div>
       {/* 風味 */}
@@ -129,8 +132,8 @@ function BeanRow({ bean }) {
       </div>
       {/* 價格色塊 */}
       <div style={{ display: "flex", gap: 10, marginTop: 14, maxWidth: 460 }}>
-        <PriceBlock bg={C.red} label="半磅熟豆 227g" value={bean.halfLb} />
-        <PriceBlock bg={C.green} label="耳掛包 8入" value={bean.hangTag} />
+        <PriceBlock surface={C.halfLbSoft} accent={C.halfLb} label="半磅熟豆 227g" value={bean.halfLb} />
+        <PriceBlock surface={C.hangTagSoft} accent={C.hangTag} label="耳掛包 8入" value={bean.hangTag} />
       </div>
     </div>
   );
@@ -141,10 +144,10 @@ function SectionHeader({ section, meta }) {
     <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 2 }}>
       <span style={{ fontSize: 22, lineHeight: 1 }}>{meta.flag}</span>
       <div style={{ flexShrink: 0 }}>
-        <div style={{ fontFamily: F.sans, fontSize: "clamp(20px,5.4vw,24px)", fontWeight: 900, color: C.green, letterSpacing: "0.02em" }}>{section}</div>
-        <div style={{ fontFamily: F.mono, fontSize: "clamp(10px,2.6vw,11px)", color: C.greenSoft, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>{meta.sub}</div>
+        <div style={{ fontFamily: F.sans, fontSize: "clamp(20px,5.4vw,24px)", fontWeight: 900, color: C.primary, letterSpacing: "0.02em" }}>{section}</div>
+        <div style={{ fontFamily: F.mono, fontSize: "clamp(10px,2.6vw,11px)", color: C.soft, letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>{meta.sub}</div>
       </div>
-      <div style={{ flex: 1, height: 2, background: C.green, opacity: 0.35, borderRadius: 2, marginTop: 4 }} />
+      <div style={{ flex: 1, height: 2, background: C.primary, opacity: 0.28, borderRadius: 2, marginTop: 4 }} />
     </div>
   );
 }
@@ -153,7 +156,7 @@ function SectionHeader({ section, meta }) {
 // 同一份 SVG 也存成 assets/safe-coffee-logo.svg 與 PNG，供標籤機黑白列印使用
 const BEAN_D = "M0,-13 a9,13 0 1,0 0,26 a9,13 0 1,0 0,-26 Z M0,-8.5 C2.3,-3 2.3,3 0,8.5 C-2.3,3 -2.3,-3 0,-8.5 Z";
 const BEAN_POS = ["translate(133,54) rotate(-24)", "translate(160,45)", "translate(187,54) rotate(24)"];
-function Logo({ height, color = C.green, opacity = 1 }) {
+function Logo({ height, color = C.primary, opacity = 1 }) {
   return (
     <svg viewBox="0 0 320 230" role="img" aria-label="SAFE COFFEE"
       style={{ height, width: "auto", color, opacity, display: "block" }}>
@@ -169,14 +172,15 @@ function Logo({ height, color = C.green, opacity = 1 }) {
 export default function App() {
   return (
     <div className="sc-page" style={{
-      minHeight: "100vh", background: `${DECO_BG}, ${C.greenDk}`,
+      minHeight: "100vh", background: `${DECO_BG}, ${C.primaryDk}`,
       backgroundSize: "92px 92px, auto", display: "flex", justifyContent: "center",
     }}>
-      {/* 米白紙卡 + 森林綠雙框 */}
+      {/* 暖米白紙卡 + 咖啡棕雙框 */}
       <div className="sc-card" style={{
-        position: "relative", width: "100%", maxWidth: 900, background: C.paper,
-        border: `2px solid ${C.green}`,
-        boxShadow: `0 0 0 5px ${C.paper}, 0 0 0 7px ${C.green}, 0 30px 70px -24px rgba(0,0,0,0.55)`,
+        position: "relative", width: "100%", maxWidth: 900,
+        background: `linear-gradient(180deg, ${C.paper} 0%, #F1EBE2 100%)`,
+        border: `2px solid ${C.primary}`,
+        boxShadow: `0 0 0 5px ${C.paper}, 0 0 0 7px ${C.primary}, 0 30px 70px -24px rgba(0,0,0,0.55)`,
         borderRadius: 2,
       }}>
         <Corner pos="tl" /><Corner pos="tr" /><Corner pos="br" /><Corner pos="bl" />
@@ -184,25 +188,25 @@ export default function App() {
         {/* Hero */}
         <header style={{ textAlign: "center", paddingBottom: 8 }}>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <Logo height="clamp(92px,17vw,128px)" color={C.green} />
+            <Logo height="clamp(92px,17vw,128px)" color={C.primary} />
           </div>
           <h1 style={{
-            fontFamily: F.display, fontWeight: 700, color: C.green, margin: "10px 0 4px",
+            fontFamily: F.display, fontWeight: 700, color: C.primary, margin: "10px 0 4px",
             fontSize: "clamp(30px,7vw,52px)", lineHeight: 1.08, letterSpacing: "0.01em",
-            textShadow: "2px 2px 0 rgba(184,146,42,0.22)",
+            textShadow: "1px 1px 0 rgba(146,122,91,0.16)",
           }}>
-            2026 <span style={{ color: C.red }}>V2</span> Coffee Menu
+            2026 <span style={{ color: C.halfLb }}>V2</span> Coffee Menu
           </h1>
           <div style={{ fontFamily: F.serif, fontSize: "clamp(12px,3.4vw,14px)", color: "#8a7f66", letterSpacing: "0.14em" }}>
             精選單品咖啡豆 · Single Origin Selection
           </div>
-          {/* 規格色彩圖例：紅＝半磅、綠＝耳掛 */}
+          {/* 規格色彩圖例：酒紅＝半磅、霧灰藍＝耳掛 */}
           <div style={{
             display: "inline-flex", gap: 16, marginTop: 16, flexWrap: "wrap", justifyContent: "center",
           }}>
-            {[{ bg: C.red, t: "半磅熟豆 227g" }, { bg: C.green, t: "耳掛包 8 包入" }].map(k => (
+            {[{ bg: C.halfLb, t: "半磅熟豆 227g" }, { bg: C.hangTag, t: "耳掛包 8 包入" }].map(k => (
               <span key={k.t} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                <span style={{ width: 16, height: 16, borderRadius: 5, background: k.bg, flexShrink: 0 }} />
+                <span style={{ width: 10, height: 10, borderRadius: "50%", background: k.bg, flexShrink: 0 }} />
                 <span style={{ fontFamily: F.sans, fontSize: "clamp(13px,3.6vw,15px)", fontWeight: 700, color: C.ink }}>{k.t}</span>
               </span>
             ))}
@@ -227,11 +231,11 @@ export default function App() {
 
           {/* 訂購方式 */}
           <div style={{
-            marginTop: 40, padding: "18px 22px", background: "rgba(58,90,64,0.06)",
-            borderLeft: `4px solid ${C.green}`, borderRadius: "0 6px 6px 0",
+            marginTop: 40, padding: "18px 22px", background: "rgba(75,56,50,0.055)",
+            borderLeft: `4px solid ${C.primary}`, borderRadius: "0 6px 6px 0",
             fontFamily: F.serif, fontSize: "clamp(14px,3.8vw,15px)", color: "#5c5a4c", lineHeight: 1.9,
           }}>
-            <div style={{ fontFamily: F.sans, fontWeight: 700, fontSize: "clamp(15px,4vw,16px)", color: C.green, marginBottom: 3 }}>訂購方式</div>
+            <div style={{ fontFamily: F.sans, fontWeight: 700, fontSize: "clamp(15px,4vw,16px)", color: C.primary, marginBottom: 3 }}>訂購方式</div>
             如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。
           </div>
         </main>
@@ -239,7 +243,7 @@ export default function App() {
         {/* Footer */}
         <footer style={{ textAlign: "center", marginTop: 36, paddingTop: 22, borderTop: `1px solid ${C.line}` }}>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <Logo height={58} color={C.green} opacity={0.5} />
+            <Logo height={58} color={C.primary} opacity={0.5} />
           </div>
           <div style={{ fontFamily: F.mono, fontSize: 10, color: "#a99", marginTop: 8, letterSpacing: "0.18em" }}>
             © 2026 SAFE COFFEE · ALL RIGHTS RESERVED
