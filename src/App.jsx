@@ -150,22 +150,22 @@ function SectionHeader({ section, meta }) {
   );
 }
 
-// ─── SAFE COFFEE Logo（單色向量：盾形徽記 + 咖啡豆 + 字標）───
-// 盾形呼應 SAFE 的安全感；單色結構可供網站、標籤機與黑白印刷共用
-const BEAN_D = "M0,-13 a9,13 0 1,0 0,26 a9,13 0 1,0 0,-26 Z M0,-8.5 C2.3,-3 2.3,3 0,8.5 C-2.3,3 -2.3,-3 0,-8.5 Z";
+// ─── SAFE COFFEE Logo（單色向量：雙咖啡豆 + 字標）───
+// 兩顆豆左右傾斜相靠；寬幅 S 型負空間讓小尺寸仍有明確的咖啡辨識度
+const BEAN_D = "M0,-20 C11,-20 18,-12 18,-1 C18,10 11,20 0,20 C-11,20 -18,11 -18,0 C-18,-11 -11,-20 0,-20 Z M-7,-17 C2,-12 7,-5 7,3 C7,10 3,15 -4,19 C0,14 2,10 2,4 C2,-4 -1,-11 -7,-17 Z";
 function Logo({ height, color = C.primary, opacity = 1 }) {
   return (
     <svg viewBox="0 0 320 230" role="img" aria-label="SAFE COFFEE"
       style={{ height, width: "auto", color, opacity, display: "block" }}>
       <g>
-        <path d="M160 13 L198 28 V58 C198 81 182 99 160 109 C138 99 122 81 122 58 V28 Z"
-          fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
         <path fill="currentColor" fillRule="evenodd" d={BEAN_D}
-          transform="translate(160,59) rotate(-18) scale(1.25)" />
-        <text x="160" y="164" textAnchor="middle" fill="currentColor" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontSize="70" letterSpacing="7">SAFE</text>
-        <path d="M104 183 H145 M175 183 H216" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.62" />
-        <rect x="156.5" y="179.5" width="7" height="7" rx="1" fill="currentColor" transform="rotate(45 160 183)" />
-        <text x="160" y="218" textAnchor="middle" fill="currentColor" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="29" letterSpacing="13">COFFEE</text>
+          transform="translate(132,55) rotate(-24) scale(1.55)" />
+        <path fill="currentColor" fillRule="evenodd" d={BEAN_D}
+          transform="translate(188,55) rotate(24) scale(1.55)" />
+        <text x="160" y="155" textAnchor="middle" fill="currentColor" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontSize="74" letterSpacing="6">SAFE</text>
+        <path d="M104 175 H145 M175 175 H216" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.62" />
+        <rect x="156.5" y="171.5" width="7" height="7" rx="1" fill="currentColor" transform="rotate(45 160 175)" />
+        <text x="160" y="212" textAnchor="middle" fill="currentColor" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="29" letterSpacing="13">COFFEE</text>
       </g>
     </svg>
   );

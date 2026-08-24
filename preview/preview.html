@@ -44,18 +44,18 @@ const BEANS=[
   {no:"11",section:"肯亞 & 巴西",origin:"Brazil · Minas Gerais",process:"日曬",processType:"natural",name:"巴烏莊園 維多莉亞農場 聖塔羅莎",flavors:["核果","堅果","榛果","奶油"],halfLb:390,hangTag:290},
 ];
 
-// SAFE COFFEE logo（盾形徽記 + 咖啡豆 + 字標，與 src/App.jsx 一致）
-const BEAN_D="M0,-13 a9,13 0 1,0 0,26 a9,13 0 1,0 0,-26 Z M0,-8.5 C2.3,-3 2.3,3 0,8.5 C-2.3,3 -2.3,-3 0,-8.5 Z";
+// SAFE COFFEE logo（雙咖啡豆 + 字標，與 src/App.jsx 一致）
+const BEAN_D="M0,-20 C11,-20 18,-12 18,-1 C18,10 11,20 0,20 C-11,20 -18,11 -18,0 C-18,-11 -11,-20 0,-20 Z M-7,-17 C2,-12 7,-5 7,3 C7,10 3,15 -4,19 C0,14 2,10 2,4 C2,-4 -1,-11 -7,-17 Z";
 function makeLogo(height,opacity){
   const wrap=document.createElement("div");
   wrap.style.display="flex";wrap.style.justifyContent="center";
   wrap.innerHTML="<svg viewBox='0 0 320 230' role='img' aria-label='SAFE COFFEE' style='height:"+height+";width:auto;color:"+C.primary+";opacity:"+(opacity||1)+";display:block'><g fill='currentColor'>"
-    +"<path d='M160 13 L198 28 V58 C198 81 182 99 160 109 C138 99 122 81 122 58 V28 Z' fill='none' stroke='currentColor' stroke-width='4' stroke-linejoin='round'/>"
-    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(160,59) rotate(-18) scale(1.25)'/>"
-    +"<text x='160' y='164' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='900' font-size='70' letter-spacing='7'>SAFE</text>"
-    +"<path d='M104 183 H145 M175 183 H216' fill='none' stroke='currentColor' stroke-width='2' opacity='.62'/>"
-    +"<rect x='156.5' y='179.5' width='7' height='7' rx='1' transform='rotate(45 160 183)'/>"
-    +"<text x='160' y='218' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='29' letter-spacing='13'>COFFEE</text>"
+    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(132,55) rotate(-24) scale(1.55)'/>"
+    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(188,55) rotate(24) scale(1.55)'/>"
+    +"<text x='160' y='155' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='900' font-size='74' letter-spacing='6'>SAFE</text>"
+    +"<path d='M104 175 H145 M175 175 H216' fill='none' stroke='currentColor' stroke-width='2' opacity='.62'/>"
+    +"<rect x='156.5' y='171.5' width='7' height='7' rx='1' transform='rotate(45 160 175)'/>"
+    +"<text x='160' y='212' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='29' letter-spacing='13'>COFFEE</text>"
     +"</g></svg>";
   return wrap;
 }
