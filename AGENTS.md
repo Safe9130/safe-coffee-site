@@ -78,6 +78,9 @@ safe-coffee-site/
 │   └── safe-coffee-logo-black.png  # 黑色透明底高解析 PNG（標籤機/貼紙用）
 ├── preview/
 │   └── preview.html    # 免安裝靜態預覽（自足單檔；設計與 App.jsx 一致）
+├── deploy/
+│   └── index.html      # preview.html 的複本，供拖曳式靜態上傳（Netlify Drop 等）
+│                       # 更新：cp preview/preview.html deploy/index.html
 ├── AGENTS.md           # ← 共用規格（本檔）
 └── CLAUDE.md           # 指向本檔的入口
 ```
