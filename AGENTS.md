@@ -47,7 +47,9 @@
 處理法標籤顏色（`PROCESS_COLORS`）：日曬 `#c45c3a`、厭氧 `#7B4EA6`、水洗 `#3A5A40`、酵母 `#B8922A`。
 
 其他規則：
-- Logo 為透明底 PNG，套 CSS filter `sepia(40%) saturate(80%) hue-rotate(60deg) brightness(0.5)` 轉墨綠調融入。
+- **Logo**：單色向量（`Logo` 元件，內嵌 SVG）——「SAFE COFFEE」字樣 + 3 顆咖啡豆，走簡潔風、可黑白列印。
+  網頁用森林綠（`color={C.green}`）。字體用 Arial 系統字（各平台都有、標籤機列印清楚）。
+  改 logo 造型時同步 `Logo` 元件、`assets/safe-coffee-logo.svg` 與 `preview/preview.html` 的 `makeLogo`。
 - 米白卡片用森林綠「雙框」（`border` + `box-shadow` 兩圈）＋四角 Art-Deco 角飾（`Corner` 元件）。
 - 外框深綠底鋪淡淡的扇形 Art-Deco 紋理（`DECO_BG`）。
 - 價格清楚標示「半磅 227g / 耳掛 8入」，數字用磚紅色，避免混淆。
@@ -69,11 +71,13 @@ safe-coffee-site/
 ├── index.html          # 進入點，Google Fonts 載入
 ├── src/
 │   ├── main.jsx        # React 進入點
-│   ├── App.jsx         # 主程式：BEANS 資料 + 設計 token + 全部畫面
+│   ├── App.jsx         # 主程式：BEANS 資料 + 設計 token + Logo + 全部畫面
 │   └── index.css       # 全域基礎樣式 + 響應式媒體查詢
-├── preview/            # 免安裝靜態預覽（見下）
-│   ├── preview.html    # 純 JS 版，設計與 App.jsx 一致；配 logo.js
-│   └── logo.js         # 從 App.jsx 抽出的 logo（給 preview 用）
+├── assets/             # 品牌素材（logo）
+│   ├── safe-coffee-logo.svg        # 向量 logo（單色，可換色/放大）
+│   └── safe-coffee-logo-black.png  # 黑色透明底高解析 PNG（標籤機/貼紙用）
+├── preview/
+│   └── preview.html    # 免安裝靜態預覽（自足單檔；設計與 App.jsx 一致）
 ├── AGENTS.md           # ← 共用規格（本檔）
 └── CLAUDE.md           # 指向本檔的入口
 ```
@@ -88,8 +92,8 @@ npm run build    # 打包正式版
 
 > **注意**：目前開發機**尚未安裝 Node.js**，`npm` 指令在本機無法執行。
 > 因此本專案提供 `preview/preview.html`：不需 Node，直接用瀏覽器開啟即可看到成品（也可列印）。
-> 若改了 `App.jsx` 的設計而想更新預覽，需同步 `preview/preview.html`
-> （logo 不變時 `preview/logo.js` 不用重產）。正式站以 Vercel 雲端 build 為準。
+> 這是自足單檔（logo 為內嵌 SVG）。若改了 `App.jsx` 的設計，需同步更新 `preview/preview.html`。
+> 正式站以 Vercel 雲端 build 為準。
 
 ## 待開發（下一步方向，非本次範圍）
 

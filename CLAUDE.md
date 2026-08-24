@@ -11,4 +11,6 @@
 - 開發機**沒有安裝 Node**，`npm` 指令跑不動；要「看成品」請用 `preview/preview.html`
   （瀏覽器直接開），或交由 Vercel 雲端 build。
 - 豆單內容（價格 / 品項 / 風味）只改 `src/App.jsx` 的 `BEANS` 陣列；設計 token 在同檔的 `C` / `F`。
+- Logo 是內嵌向量 SVG（`Logo` 元件），另存 `assets/safe-coffee-logo.svg` 與黑色 PNG 供標籤機列印；
+  改 logo 造型時三處要同步：`Logo` 元件、`assets/` 的 SVG、`preview/preview.html` 的 `makeLogo`。
 - 若動了 `App.jsx` 的版面設計，記得同步更新 `preview/preview.html`。
