@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  body{background:#211C1A;font-family:'Noto Serif TC',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  body{background:#2E4636;font-family:'Noto Serif TC',serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
   .sc-page{padding:40px 24px;}
   .sc-card{padding:44px 52px 40px;}
   @media(max-width:640px){.sc-page{padding:14px 10px;}.sc-card{padding:28px 20px 26px;}}
@@ -19,10 +19,10 @@
 <div id="root"></div>
 <script>
 // ── 設計 token（與 src/App.jsx 一致）──
-const C={paper:"#F5F0E8",paperDim:"#E7DED2",ink:"#29231F",primary:"#4B3832",primaryDk:"#211C1A",soft:"#8A7C76",halfLb:"#754B57",halfLbSoft:"#EFE5E7",hangTag:"#586A73",hangTagSoft:"#E5EAEC",accent:"#927A5B",line:"rgba(75,56,50,0.20)"};
+const C={paper:"#F4EDDF",paperDim:"#EBE1CD",ink:"#2B2A22",primary:"#3A5A40",primaryDk:"#2E4636",soft:"#7C9A80",halfLb:"#C0442E",hangTag:"#3A5A40",accent:"#B8922A",line:"rgba(58,90,64,0.28)"};
 const F={display:"'Fredoka','Noto Sans TC',sans-serif",sans:"'Noto Sans TC',sans-serif",serif:"'Noto Serif TC',serif",mono:"'DM Mono',monospace"};
 
-const PROCESS_COLORS={natural:"#815967",anaerobic:"#655B78",washed:"#607582",yeast:"#80715F"};
+const PROCESS_COLORS={natural:"#c45c3a",anaerobic:"#7B4EA6",washed:"#3A5A40",yeast:"#B8922A"};
 const SECTIONS=["藝妓 & 精品系列","日曬 & 特殊處理","水洗系列","肯亞 & 巴西"];
 const SECTION_META={
   "藝妓 & 精品系列":{flag:"🇪🇹",sub:"Ethiopia · Geisha & Premium"},
@@ -44,21 +44,22 @@ const BEANS=[
   {no:"11",section:"肯亞 & 巴西",origin:"Brazil · Minas Gerais",process:"日曬",processType:"natural",name:"巴烏莊園 維多莉亞農場 聖塔羅莎",flavors:["核果","堅果","榛果","奶油"],halfLb:390,hangTag:290},
 ];
 
-// SAFE COFFEE logo（單色向量，與 src/App.jsx 一致）
+// SAFE COFFEE logo（盾形徽記 + 咖啡豆 + 字標，與 src/App.jsx 一致）
 const BEAN_D="M0,-13 a9,13 0 1,0 0,26 a9,13 0 1,0 0,-26 Z M0,-8.5 C2.3,-3 2.3,3 0,8.5 C-2.3,3 -2.3,-3 0,-8.5 Z";
 function makeLogo(height,opacity){
   const wrap=document.createElement("div");
   wrap.style.display="flex";wrap.style.justifyContent="center";
   wrap.innerHTML="<svg viewBox='0 0 320 230' role='img' aria-label='SAFE COFFEE' style='height:"+height+";width:auto;color:"+C.primary+";opacity:"+(opacity||1)+";display:block'><g fill='currentColor'>"
-    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(133,54) rotate(-24)'/>"
-    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(160,45)'/>"
-    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(187,54) rotate(24)'/>"
-    +"<text x='160' y='152' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='900' font-size='84' letter-spacing='3'>SAFE</text>"
-    +"<text x='160' y='203' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='39' letter-spacing='12'>COFFEE</text>"
+    +"<path d='M160 13 L198 28 V58 C198 81 182 99 160 109 C138 99 122 81 122 58 V28 Z' fill='none' stroke='currentColor' stroke-width='4' stroke-linejoin='round'/>"
+    +"<path fill-rule='evenodd' d='"+BEAN_D+"' transform='translate(160,59) rotate(-18) scale(1.25)'/>"
+    +"<text x='160' y='164' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='900' font-size='70' letter-spacing='7'>SAFE</text>"
+    +"<path d='M104 183 H145 M175 183 H216' fill='none' stroke='currentColor' stroke-width='2' opacity='.62'/>"
+    +"<rect x='156.5' y='179.5' width='7' height='7' rx='1' transform='rotate(45 160 183)'/>"
+    +"<text x='160' y='218' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='29' letter-spacing='13'>COFFEE</text>"
     +"</g></svg>";
   return wrap;
 }
-const DECO_SVG="<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'><g fill='none' stroke='#3b302d' stroke-width='1.15'><circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
+const DECO_SVG="<svg xmlns='http://www.w3.org/2000/svg' width='92' height='92'><g fill='none' stroke='#43604a' stroke-width='1.3'><circle cx='0' cy='0' r='16'/><circle cx='0' cy='0' r='38'/><circle cx='0' cy='0' r='60'/><circle cx='0' cy='0' r='82'/></g></svg>";
 const DECO_BG="url(\"data:image/svg+xml,"+encodeURIComponent(DECO_SVG)+"\")";
 
 const el=(tag,style,html)=>{const e=document.createElement(tag);if(style)Object.assign(e.style,style);if(html!=null)e.innerHTML=html;return e;};
@@ -73,10 +74,10 @@ function corner(pos){
   return s;
 }
 
-function priceBlock(surface,accent,label,value){
-  const b=el("div",{flex:"1 1 0",minWidth:"130px",background:surface,borderRadius:"8px",border:"1px solid "+accent+"35",padding:"8px 12px",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px"});
-  b.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(11px,3vw,12.5px)",fontWeight:"500",color:C.ink,opacity:"0.72",letterSpacing:"0.04em",whiteSpace:"nowrap"},label));
-  b.appendChild(el("span",{fontFamily:F.display,fontWeight:"650",fontSize:"clamp(20px,5.4vw,24px)",color:accent,lineHeight:"1.1"},"$"+value));
+function priceBlock(bg,label,value){
+  const b=el("div",{flex:"1 1 0",minWidth:"130px",background:bg,borderRadius:"10px",padding:"8px 12px",display:"flex",flexDirection:"column",alignItems:"center",gap:"2px",boxShadow:"0 2px 6px rgba(0,0,0,0.12)"});
+  b.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(11px,3vw,12.5px)",fontWeight:"500",color:"rgba(255,255,255,0.92)",letterSpacing:"0.04em",whiteSpace:"nowrap"},label));
+  b.appendChild(el("span",{fontFamily:F.display,fontWeight:"650",fontSize:"clamp(20px,5.4vw,24px)",color:"#fff",lineHeight:"1.1"},"$"+value));
   return b;
 }
 
@@ -92,8 +93,8 @@ function beanRow(b){
   row.appendChild(meta);
   row.appendChild(el("div",{fontFamily:F.serif,fontSize:"clamp(14px,3.9vw,15.5px)",color:"#565446",marginTop:"9px",lineHeight:"1.7"},b.flavors.join("　·　")));
   const prices=el("div",{display:"flex",gap:"10px",marginTop:"14px",maxWidth:"460px"});
-  prices.appendChild(priceBlock(C.halfLbSoft,C.halfLb,"半磅熟豆 227g",b.halfLb));
-  prices.appendChild(priceBlock(C.hangTagSoft,C.hangTag,"耳掛包 8入",b.hangTag));
+  prices.appendChild(priceBlock(C.halfLb,"半磅熟豆 227g",b.halfLb));
+  prices.appendChild(priceBlock(C.hangTag,"耳掛包 8入",b.hangTag));
   row.appendChild(prices);
   return row;
 }
@@ -101,19 +102,19 @@ function beanRow(b){
 function build(){
   const page=el("div",{minHeight:"100vh",background:DECO_BG+", "+C.primaryDk,backgroundSize:"92px 92px, auto",display:"flex",justifyContent:"center"});
   page.className="sc-page";
-  const card=el("div",{position:"relative",width:"100%",maxWidth:"900px",background:"linear-gradient(180deg, "+C.paper+" 0%, #F1EBE2 100%)",border:"2px solid "+C.primary,boxShadow:"0 0 0 5px "+C.paper+", 0 0 0 7px "+C.primary+", 0 30px 70px -24px rgba(0,0,0,0.55)",borderRadius:"2px"});
+  const card=el("div",{position:"relative",width:"100%",maxWidth:"900px",background:C.paper,border:"2px solid "+C.primary,boxShadow:"0 0 0 5px "+C.paper+", 0 0 0 7px "+C.primary+", 0 30px 70px -24px rgba(0,0,0,0.55)",borderRadius:"2px"});
   card.className="sc-card";
   ["tl","tr","br","bl"].forEach(p=>card.appendChild(corner(p)));
 
   // Hero
   const hero=el("header",{textAlign:"center",paddingBottom:"8px"});
   hero.appendChild(makeLogo("clamp(92px,17vw,128px)",1));
-  hero.appendChild(el("h1",{fontFamily:F.display,fontWeight:"700",color:C.primary,margin:"10px 0 4px",fontSize:"clamp(30px,7vw,52px)",lineHeight:"1.08",letterSpacing:"0.01em",textShadow:"1px 1px 0 rgba(146,122,91,0.16)"},"2026 <span style='color:"+C.halfLb+"'>V2</span> Coffee Menu"));
+  hero.appendChild(el("h1",{fontFamily:F.display,fontWeight:"700",color:C.primary,margin:"10px 0 4px",fontSize:"clamp(30px,7vw,52px)",lineHeight:"1.08",letterSpacing:"0.01em",textShadow:"2px 2px 0 rgba(184,146,42,0.22)"},"2026 <span style='color:"+C.halfLb+"'>V2</span> Coffee Menu"));
   hero.appendChild(el("div",{fontFamily:F.serif,fontSize:"clamp(12px,3.4vw,14px)",color:"#8a7f66",letterSpacing:"0.14em"},"精選單品咖啡豆 · Single Origin Selection"));
   const legend=el("div",{display:"inline-flex",gap:"16px",marginTop:"16px",flexWrap:"wrap",justifyContent:"center"});
   [[C.halfLb,"半磅熟豆 227g"],[C.hangTag,"耳掛包 8 包入"]].forEach(k=>{
     const item=el("span",{display:"inline-flex",alignItems:"center",gap:"8px"});
-    item.appendChild(el("span",{width:"10px",height:"10px",borderRadius:"50%",background:k[0],flexShrink:"0"}));
+    item.appendChild(el("span",{width:"16px",height:"16px",borderRadius:"5px",background:k[0],flexShrink:"0"}));
     item.appendChild(el("span",{fontFamily:F.sans,fontSize:"clamp(13px,3.6vw,15px)",fontWeight:"700",color:C.ink},k[1]));
     legend.appendChild(item);
   });
@@ -143,7 +144,7 @@ function build(){
     sec.appendChild(list);
     main.appendChild(sec);
   });
-  const note=el("div",{marginTop:"40px",padding:"18px 22px",background:"rgba(75,56,50,0.055)",borderLeft:"4px solid "+C.primary,borderRadius:"0 6px 6px 0",fontFamily:F.serif,fontSize:"clamp(14px,3.8vw,15px)",color:"#5c5a4c",lineHeight:"1.9"},"<div style='font-family:"+F.sans+";font-weight:700;font-size:clamp(15px,4vw,16px);color:"+C.primary+";margin-bottom:3px'>訂購方式</div>如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。");
+  const note=el("div",{marginTop:"40px",padding:"18px 22px",background:"rgba(58,90,64,0.06)",borderLeft:"4px solid "+C.primary,borderRadius:"0 6px 6px 0",fontFamily:F.serif,fontSize:"clamp(14px,3.8vw,15px)",color:"#5c5a4c",lineHeight:"1.9"},"<div style='font-family:"+F.sans+";font-weight:700;font-size:clamp(15px,4vw,16px);color:"+C.primary+";margin-bottom:3px'>訂購方式</div>如需訂購請透過私訊聯繫。所有咖啡豆均為現烘出貨，建議於烘焙後 7–21 天內飲用風味最佳。");
   main.appendChild(note);
   card.appendChild(main);
 

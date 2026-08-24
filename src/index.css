@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #211C1A;
+  background: #2E4636;
   font-family: 'Noto Serif TC', serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
